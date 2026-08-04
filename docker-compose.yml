@@ -1,0 +1,11 @@
+
+services:
+  business-management-be:
+    container_name: business-management-be
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
