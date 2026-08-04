@@ -1,0 +1,18 @@
+[project]
+name = "business-management-be"
+version = "0.1.0"
+description = "Business Management backend - FastAPI + SQLAlchemy + Supabase Postgres"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [".venv", "alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM"]
+ignore = ["B008"] # FastAPI dung Depends() lam default value
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
