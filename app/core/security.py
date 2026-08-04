@@ -5,7 +5,7 @@ from typing import Any, Literal
 import bcrypt
 import jwt
 
-from app.core.config import settings
+import core.config as config
 
 TokenType = Literal["access", "refresh"]
 
@@ -34,18 +34,18 @@ def _create_token(subject: str, token_type: TokenType, expires_delta: timedelta)
         "exp": now + expires_delta,
         "jti": str(uuid.uuid4()),
     }
-    return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
+    return jwt.encode(payload, config.JWT_SECRET, algorithm=config.JWT_ALGORITHM)
 
 
 def create_access_token(subject: str) -> str:
     return _create_token(
-        subject, "access", timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+        subject, "access", timedelta(minutes=config.ACCESS_TOKEN_EXPIRE_MINUTES)
     )
 
 
 def create_refresh_token(subject: str) -> str:
     return _create_token(
-        subject, "refresh", timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
+        subject, "refresh", timedelta(days=config.REFRESH_TOKEN_EXPIRE_DAYS)
     )
 
 
@@ -53,8 +53,8 @@ def decode_token(token: str, expected_type: TokenType | None = None) -> dict[str
     """Giai ma va xac thuc token. Nem jwt.InvalidTokenError neu khong hop le."""
     payload: dict[str, Any] = jwt.decode(
         token,
-        settings.JWT_SECRET,
-        algorithms=[settings.JWT_ALGORITHM],
+        config.JWT_SECRET,
+        algorithms=[config.JWT_ALGORITHM],
         options={"require": ["exp", "sub"]},
     )
     if expected_type is not None and payload.get("type") != expected_type:
