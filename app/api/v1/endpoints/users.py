@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException, Query, status
 
 from app.api.deps import CurrentSuperuser, CurrentUser, DbSession
 from app.crud import user as user_crud
-from app.schemas.user import UserRead, UserUpdate
+from app.schemas.response import UserRead, UserUpdate
 
 router = APIRouter(prefix="/users", tags=["users"])
 

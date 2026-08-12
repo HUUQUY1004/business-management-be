@@ -3,7 +3,7 @@
 """
 
 from fastapi import Request, APIRouter, HTTPException
-from schemas.auth import RegisterRequest
+from app.schemas.reuqest import RegisterRequest
 
 router = APIRouter(tags=["Authencation"], prefix="auth")
 

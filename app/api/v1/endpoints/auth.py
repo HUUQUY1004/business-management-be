@@ -11,8 +11,8 @@ from app.core.security import (
     verify_password,
 )
 from app.crud import user as user_crud
-from app.schemas.auth import LoginRequest, RefreshRequest, TokenPair
-from app.schemas.user import UserCreate, UserRead
+from app.schemas.reuqest import LoginRequest, RefreshRequest, TokenPair
+from app.schemas.response import UserCreate, UserRead
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

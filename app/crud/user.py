@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.security import hash_password
 from app.models.user import User
-from app.schemas.user import UserCreate, UserUpdate
+from app.schemas.response import UserCreate, UserUpdate
 
 
 async def get(db: AsyncSession, user_id: uuid.UUID) -> User | None:
