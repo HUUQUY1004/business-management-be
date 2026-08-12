@@ -30,3 +30,7 @@ async def create_user(db: AsyncSession, payload: RegisterRequest, hass_password:
     await db.commit()
     await db.refresh(user) # query record from database again and update in Python
     return user
+
+async def get_user_by_email_password(db: AsyncSession, email: str, hashed_passord) -> User: 
+    result =  await db.execute(select(User).where(User.email == email and User.hashed_password == hashed_passord ))
+    return result.scalar_one_or_none()
