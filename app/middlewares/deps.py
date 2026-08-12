@@ -7,7 +7,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.security import decode_token
-from app.crud import user as user_crud
+from app.repository import user_repository
 from app.db.session import get_db
 from app.models.user import User
 
@@ -35,14 +35,16 @@ async def get_current_user(
     except (jwt.InvalidTokenError, ValueError, KeyError) as exc:
         raise _CREDENTIALS_ERROR from exc
 
-    user = await user_crud.get(db, user_id)
+    user = await user_repository.get(db, user_id)
     if user is None:
         raise _CREDENTIALS_ERROR
     if not user.is_active:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Inactive user")
     return user
 
-
+# create alias 
+# Now we can user current_user: CurrentUser in controller not Depends(get_current_user)
+#  Flow: HTTP request -> FastAPI -> Route (need User ?) => CurrentUser = Annotated[User, Depends(get_current_user)] -> .....
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
 
