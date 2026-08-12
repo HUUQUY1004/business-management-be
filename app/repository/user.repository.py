@@ -19,12 +19,12 @@ async def get_list_usert(db: AsyncSession, skip: int = 0, limit: int =0)-> List[
     results = await db.execute(select(User).order_by(User.created_at.desc()).offset(skip).limit(limit))
     return List[results.scalar().all()]
 
-async def create_user(db: AsyncSession, payload: RegisterRequest, hass_password: str) -> User:
+async def create_user(db: AsyncSession, payload: RegisterRequest, hashed_password: str) -> User:
     user = User(
         email = payload.email.lower().strip(),
         full_name = payload.full_name,
-        phoneNumber = payload.phoneNumber
-        hashed_password = hass_password
+        phone_number = payload.phoneNumber,
+        hashed_password = hashed_password
     )
     db.add(user)
     await db.commit()
