@@ -1,5 +1,5 @@
-from app.schemas.auth import LoginRequest, RefreshRequest, TokenPair
-from app.schemas.user import UserCreate, UserRead, UserUpdate
+from app.schemas.reuqest import LoginRequest, RefreshRequest, TokenPair
+from app.schemas.response import UserCreate, UserRead, UserUpdate
 
 __all__ = [
     "LoginRequest",
