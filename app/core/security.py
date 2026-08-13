@@ -25,7 +25,7 @@ def verify_password(password: str, hashed: str) -> bool:
         return False
 
 
-def _create_token(subject: str, token_type: TokenType, expires_delta: timedelta) -> str:
+def _create_token(subject: dict, token_type: TokenType, expires_delta: timedelta) -> str:
     now = datetime.now(UTC)
     payload: dict[str, Any] = {
         "sub": subject,
@@ -37,13 +37,13 @@ def _create_token(subject: str, token_type: TokenType, expires_delta: timedelta)
     return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
 
 
-def create_access_token(subject: str) -> str:
+def create_access_token(subject: dict) -> str:
     return _create_token(
         subject, "access", timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     )
 
 
-def create_refresh_token(subject: str) -> str:
+def create_refresh_token(subject: dict) -> str:
     return _create_token(
         subject, "refresh", timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
     )
