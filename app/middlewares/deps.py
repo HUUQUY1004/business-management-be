@@ -31,11 +31,12 @@ async def get_current_user(
 
     try:
         payload = decode_token(credentials.credentials, expected_type="access")
-        user_id = uuid.UUID(payload["sub"])
-    except (jwt.InvalidTokenError, ValueError, KeyError) as exc:
+        # create_access_token nhan subject la dict -> sub = {"user_id": "<uuid>"}
+        user_id = uuid.UUID(payload["sub"]["user_id"])
+    except (jwt.InvalidTokenError, ValueError, TypeError, KeyError) as exc:
         raise _CREDENTIALS_ERROR from exc
 
-    user = await user_repository.get(db, user_id)
+    user = await user_repository.get_user_by_id(db, user_id)
     if user is None:
         raise _CREDENTIALS_ERROR
     if not user.is_active:
@@ -48,12 +49,12 @@ async def get_current_user(
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
 
-async def get_current_superuser(current_user: CurrentUser) -> User:
-    if not current_user.is_superuser:
+async def get_current_admin(current_user: CurrentUser) -> User:
+    if current_user.role != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN, detail="Not enough privileges"
         )
     return current_user
 
 
-CurrentSuperuser = Annotated[User, Depends(get_current_superuser)]
+CurrentAdmin = Annotated[User, Depends(get_current_admin)]
