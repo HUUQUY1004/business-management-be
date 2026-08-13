@@ -1,3 +1,4 @@
+import uuid
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.models.user import User
@@ -5,7 +6,7 @@ from app.schemas.reuqest import RegisterRequest, LoginRequest
 from typing import List
 
 
-async def get_user_by_id(db: AsyncSession, user_id: str) -> User | None:
+async def get_user_by_id(db: AsyncSession, user_id: uuid.UUID) -> User | None:
     return await db.get(User, user_id) # using for primary key
 
 async def get_user_by_email(db: AsyncSession, email: str) -> User | None:
