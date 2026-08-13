@@ -11,4 +11,3 @@ router.post("register")
 async def register(request: RegisterRequest):
     if not register:
         raise HTTPException(status_code=400, detail="Registration failed")
-    
